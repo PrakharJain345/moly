@@ -1,3 +1,4 @@
+import { currentLanguage } from './strings/t'
 import type { FoldMarker } from './chat-thread'
 import type { RailEntry } from './turn-rail'
 
@@ -80,13 +81,13 @@ const dateOf = (month: string): Date => {
 }
 
 function shortMonth(month: string): string {
-  return dateOf(month).toLocaleDateString('en', { month: 'short' })
+  return dateOf(month).toLocaleDateString(currentLanguage(), { month: 'short' })
 }
 
 // "November", or "November 2025" for a month of another year than now's.
 export function monthName(month: string, now: Date): string {
   const date = dateOf(month)
-  return date.toLocaleDateString('en', {
+  return date.toLocaleDateString(currentLanguage(), {
     month: 'long',
     ...(date.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' })
   })

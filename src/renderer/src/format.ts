@@ -150,7 +150,7 @@ export function shortRef(ref: string): string {
 }
 
 export function clockTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString('en', {
+  return new Date(iso).toLocaleTimeString(currentLanguage(), {
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23'
