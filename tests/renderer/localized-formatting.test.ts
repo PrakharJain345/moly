@@ -21,7 +21,7 @@ it('formats chat, timeline and skill dates in Ukrainian', () => {
   const date = new Date(2026, 10, 5, 14, 30)
   const short = { month: 'short', day: 'numeric' } as const
   expect(dayName('2026-11-05', now)).toBe(date.toLocaleDateString('uk', short))
-  expect(monthName('2026-11', now)).toBe(date.toLocaleDateString('uk', { month: 'long' }))
+  expect(monthName('2026-11', now)).toBe('Листопад')
   expect(checkTime(date.toISOString(), now)).toBe(
     `${date.toLocaleDateString('uk', { ...short, year: 'numeric' })} 14:30`
   )

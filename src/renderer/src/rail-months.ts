@@ -1,3 +1,4 @@
+import { capitalized } from './format'
 import { currentLanguage } from './strings/t'
 import type { FoldMarker } from './chat-thread'
 import type { RailEntry } from './turn-rail'
@@ -87,8 +88,9 @@ function shortMonth(month: string): string {
 // "November", or "November 2025" for a month of another year than now's.
 export function monthName(month: string, now: Date): string {
   const date = dateOf(month)
-  return date.toLocaleDateString(currentLanguage(), {
+  const name = date.toLocaleDateString(currentLanguage(), {
     month: 'long',
     ...(date.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' })
   })
+  return capitalized(name, currentLanguage())
 }
